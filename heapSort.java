@@ -10,16 +10,17 @@ public static heapSort{
         // small letter test
         String[]test={"orange","apple","pear","banana","grape"};
         System.out.println("Original array:");
-        System.println(Arrays.toString(test));
+        System.out.println(Arrays.toString(test));
 
         //BOTTOM-UP HEAP
-        String[]arr1=Arrays.copyof(test,test.length);
+        String[]arr1=Arrays.copyOf(test,test.length);
         long start1=System.nanoTime();
 
         buildHeapBottomUp(arr1);
         heapSort();
 
-        long end1=System.out.println("\nBOttom-up sorted: ");
+        long end1=System.nanoTime();
+        System.out.println("\nBOttom-up sorted: ");
 
         System.out.println(Arrays.toString(heap));
         System.out.println("Time: "+(end1-start1) +"ns");
@@ -43,8 +44,8 @@ public static heapSort{
         System.out.println("Time: "+(end2-start2)+"ns");
 
 
-        //BUILD HEAP (BOTTOM-UP)
-    }
+       
+    }//BUILD HEAP (BOTTOM-UP
     public statuc void buildHeapBottomUp(String[]arr){
         heap=arr;
         size=arr.length;
@@ -109,4 +110,4 @@ public static heapSort{
     }
 }
 
-//
+
