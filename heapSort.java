@@ -45,13 +45,13 @@ public static heapSort{
 
 
        
-    }//BUILD HEAP (BOTTOM-UP
-    public statuc void buildHeapBottomUp(String[]arr){
+    }//BUILD HEAP (BOTTOM-UP)
+    public static void buildHeapBottomUp(String[]arr){
         heap=arr;
         size=arr.length;
 
         //start from last non-leaf node
-        for(int i=size/(2) -1;i>=0;i++){
+        for(int i=size/(2) -1;i>=0;i--){
             heapify(i);
         }
     }
@@ -68,13 +68,13 @@ public static heapSort{
 
     //INSERT(TOP DOWN)
     public static void insert(String word){
-        heap[size]=wored;
+        heap[size]=word;
         int i =size;
         size++;
 
         while(i>0 &&heap[(i-1)/2].compareTo(heap[i])<0){
             swap(i,(i-1)/2);
-            i=(i-1)/2;
+            i= (i-1)/2;
         }
     }
     //HEAPIFY(FIX HEAP)
@@ -83,26 +83,31 @@ public static heapSort{
         int left=2*i +1;
         int right=2*i+2;
 
+        if(left<szie && heap[left].compareTo(heap[largest])>0){
+            largest =left;
+        }
+
         if(right<size && heap[right].compareTo(heap[largest])>0){
-            largest=left;
+            largest=right;
         }
         if(largest!=i){
             swap(i,largest);
-            heapify(laargest);
+            heapify(largest);
 
         }
 
     }
     //HEAPSORT
     public static void heapSort(){
-        intint originalSize =size;
+        int originalSize =size;
 
-        for (int i=size-1;i>0;i--){
+        for (int i=size - 1; i>0 ;i--){
             swap(0,i);
             size--;
             heapify(0);
 
-        }size=originalSize;
+        }
+        size=originalSize;
     }public static void swap(int i,int j){
         String temp=heap[i];
         heap[i]=heap[j];
